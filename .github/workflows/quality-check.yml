@@ -26,9 +26,19 @@ jobs:
 
       - name: Descargar dependencias
         run: flutter pub get
-        
+
       - name: Verificar formato del código
         run: dart format --output=none --set-exit-if-changed .
 
       - name: Análisis estático (advertencias como error)
         run: flutter analyze --fatal-infos --fatal-warnings
+
+      - name: Ejecutar pruebas unitarias (sin emulador)
+        run: flutter test --reporter expanded --file-reporter json:reports/test-report.json
+
+      - name: Publicar el reporte de pruebas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas
+          path: reports/test-report.json
