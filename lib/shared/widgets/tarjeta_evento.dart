@@ -123,7 +123,9 @@ class TarjetaEvento extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: destacada ? Colors.white : AppColors.superficieBaja,
+                      color: destacada
+                          ? Colors.white
+                          : AppColors.superficieBaja,
                       borderRadius: BorderRadius.circular(AppRadius.md),
                     ),
                     child: Text(detalle!, style: textos.bodySmall),

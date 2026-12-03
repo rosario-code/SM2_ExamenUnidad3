@@ -72,9 +72,7 @@ void main() {
     expect(find.byType(NotificacionTile), findsOneWidget);
   });
 
-  testWidgets('el detalle de una alerta explica qué significa', (
-    tester,
-  ) async {
+  testWidgets('el detalle de una alerta explica qué significa', (tester) async {
     final repo = RepositorioFalso()
       ..todas.add(notificacionDePrueba(9, alerta: true));
     await tester.pumpWidget(

@@ -18,8 +18,7 @@ class BandejaNotificacionesPage extends StatefulWidget {
   final BandejaViewModel viewModel;
 
   /// Abre el detalle y devuelve el aviso actualizado (ya leído) al volver.
-  final Future<Notificacion?> Function(BuildContext, Notificacion)
-  abrirDetalle;
+  final Future<Notificacion?> Function(BuildContext, Notificacion) abrirDetalle;
 
   @override
   State<BandejaNotificacionesPage> createState() =>
@@ -90,58 +89,61 @@ class _BandejaNotificacionesPageState extends State<BandejaNotificacionesPage> {
             ),
             Expanded(
               child: StreamBuilder<BandejaState>(
-          stream: widget.viewModel.states,
-          initialData: widget.viewModel.currentState,
-          builder: (context, snapshot) {
-            final estado = snapshot.data ?? const BandejaCargando();
-            return switch (estado) {
-              BandejaCargando() => const Center(
-                child: CircularProgressIndicator(),
-              ),
-              BandejaVacia() => MensajeEstado(
-                icono: Icons.notifications_none,
-                texto: AppStrings.notificationsEmpty,
-                textoBoton: AppStrings.reload,
-                onPulsar: widget.viewModel.cargar,
-              ),
-              BandejaError(:final message) => MensajeEstado(
-                icono: Icons.error_outline,
-                texto: message,
-                textoBoton: AppStrings.reload,
-                onPulsar: widget.viewModel.cargar,
-                esError: true,
-              ),
-              BandejaDatos datos => RefreshIndicator(
-                onRefresh: widget.viewModel.cargar,
-                child: ListView.builder(
-                  padding: const EdgeInsets.all(16),
-                  itemCount: datos.notificaciones.length + 1,
-                  itemBuilder: (context, i) {
-                    if (i < datos.notificaciones.length) {
-                      final n = datos.notificaciones[i];
-                      return NotificacionTile(
-                        notificacion: n,
-                        onTap: () => _abrir(n),
-                      );
-                    }
-                    return Column(
-                      children: [
-                        if (datos.mensaje != null)
-                          Text(datos.mensaje!, textAlign: TextAlign.center),
-                        if (datos.cargandoMas)
-                          const CircularProgressIndicator()
-                        else if (datos.hayMas)
-                          OutlinedButton(
-                            onPressed: () => widget.viewModel.cargarMas(),
-                            child: const Text(AppStrings.historyMore),
-                          ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            };
-          },
+                stream: widget.viewModel.states,
+                initialData: widget.viewModel.currentState,
+                builder: (context, snapshot) {
+                  final estado = snapshot.data ?? const BandejaCargando();
+                  return switch (estado) {
+                    BandejaCargando() => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                    BandejaVacia() => MensajeEstado(
+                      icono: Icons.notifications_none,
+                      texto: AppStrings.notificationsEmpty,
+                      textoBoton: AppStrings.reload,
+                      onPulsar: widget.viewModel.cargar,
+                    ),
+                    BandejaError(:final message) => MensajeEstado(
+                      icono: Icons.error_outline,
+                      texto: message,
+                      textoBoton: AppStrings.reload,
+                      onPulsar: widget.viewModel.cargar,
+                      esError: true,
+                    ),
+                    BandejaDatos datos => RefreshIndicator(
+                      onRefresh: widget.viewModel.cargar,
+                      child: ListView.builder(
+                        padding: const EdgeInsets.all(16),
+                        itemCount: datos.notificaciones.length + 1,
+                        itemBuilder: (context, i) {
+                          if (i < datos.notificaciones.length) {
+                            final n = datos.notificaciones[i];
+                            return NotificacionTile(
+                              notificacion: n,
+                              onTap: () => _abrir(n),
+                            );
+                          }
+                          return Column(
+                            children: [
+                              if (datos.mensaje != null)
+                                Text(
+                                  datos.mensaje!,
+                                  textAlign: TextAlign.center,
+                                ),
+                              if (datos.cargandoMas)
+                                const CircularProgressIndicator()
+                              else if (datos.hayMas)
+                                OutlinedButton(
+                                  onPressed: () => widget.viewModel.cargarMas(),
+                                  child: const Text(AppStrings.historyMore),
+                                ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  };
+                },
               ),
             ),
           ],

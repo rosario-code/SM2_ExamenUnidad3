@@ -93,7 +93,9 @@ final class HistorialViewModel {
         HistorialDatos(
           registros: estado.registros,
           hayMas: true,
-          mensaje: error is Failure ? error.message : AppStrings.unexpectedError,
+          mensaje: error is Failure
+              ? error.message
+              : AppStrings.unexpectedError,
         ),
       );
     }

@@ -26,3 +26,8 @@ jobs:
 
       - name: Descargar dependencias
         run: flutter pub get
+      - name: Verificar formato del código
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Análisis estático (advertencias como error)
+        run: flutter analyze --fatal-infos --fatal-warnings

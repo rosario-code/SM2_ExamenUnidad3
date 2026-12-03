@@ -2,7 +2,9 @@ import 'dart:io';
 
 void main(List<String> arguments) {
   if (arguments.length != 2) {
-    stderr.writeln('Uso: dart run scripts/check_domain_coverage.dart <lcov> <umbral>');
+    stderr.writeln(
+      'Uso: dart run scripts/check_domain_coverage.dart <lcov> <umbral>',
+    );
     exitCode = 64;
     return;
   }
@@ -22,10 +24,10 @@ void main(List<String> arguments) {
   for (final line in report.readAsLinesSync()) {
     if (line.startsWith('SF:')) {
       final normalized = line.substring(3).replaceAll('\\', '/');
-      final isFeatureSource = normalized.startsWith('lib/features/') ||
+      final isFeatureSource =
+          normalized.startsWith('lib/features/') ||
           normalized.contains('/lib/features/');
-      inDomainFile = isFeatureSource &&
-          normalized.contains('/domain/');
+      inDomainFile = isFeatureSource && normalized.contains('/domain/');
     } else if (inDomainFile && line.startsWith('DA:')) {
       final parts = line.substring(3).split(',');
       if (parts.length >= 2) {

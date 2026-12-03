@@ -73,7 +73,9 @@ void main() {
 
   test('propaga el fallo del repositorio (p. ej. permiso denegado)', () {
     final uc = ObtenerUbicacionConfiableUseCase(
-      _RepositorioFijo(() async => throw const PermisoUbicacionDenegadoFailure()),
+      _RepositorioFijo(
+        () async => throw const PermisoUbicacionDenegadoFailure(),
+      ),
     );
     expect(uc(), throwsA(isA<PermisoUbicacionDenegadoFailure>()));
   });

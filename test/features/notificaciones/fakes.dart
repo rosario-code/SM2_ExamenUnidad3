@@ -13,7 +13,9 @@ Notificacion notificacionDePrueba(
       ? TipoNotificacion.intentoSospechoso
       : TipoNotificacion.denegacionAcceso,
   evento: alerta ? 'CREDENCIAL_YA_UTILIZADA' : 'ACCESO_DENEGADO',
-  titulo: alerta ? 'Posible uso sospechoso de tu credencial' : 'Ingreso denegado',
+  titulo: alerta
+      ? 'Posible uso sospechoso de tu credencial'
+      : 'Ingreso denegado',
   mensaje: 'Se denegó un intento de ingreso con tu identidad.',
   causaGeneral: 'La credencial presentada ya fue utilizada.',
   canalSoporte: 'Acércate al personal de seguridad de la puerta.',

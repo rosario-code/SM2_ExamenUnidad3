@@ -113,9 +113,7 @@ void main() {
     expect(datos.mensaje, isNotNull);
   });
 
-  testWidgets('un rechazo muestra el motivo en lenguaje claro', (
-    tester,
-  ) async {
+  testWidgets('un rechazo muestra el motivo en lenguaje claro', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(body: RegistroTile(registro: _r(5, ok: false))),

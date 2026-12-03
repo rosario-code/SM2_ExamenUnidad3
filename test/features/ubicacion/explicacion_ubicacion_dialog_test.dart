@@ -9,7 +9,8 @@ Future<bool?> _abrir(WidgetTester tester, String boton) async {
     MaterialApp(
       home: Builder(
         builder: (context) => TextButton(
-          onPressed: () async => resultado = await confirmarUsoUbicacion(context),
+          onPressed: () async =>
+              resultado = await confirmarUsoUbicacion(context),
           child: const Text('abrir'),
         ),
       ),

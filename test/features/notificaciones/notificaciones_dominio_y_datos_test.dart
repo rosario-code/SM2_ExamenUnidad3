@@ -32,7 +32,11 @@ Map<String, Object?> _json({
   'creada_en': '2026-10-23T15:00:00.124Z',
   'leida_en': leidaEn,
   'registrado_en': '2026-10-23T15:00:00.123Z',
-  'punto_acceso': {'id': 3, 'codigo': 'PUERTA-PRINCIPAL', 'nombre': 'Puerta principal'},
+  'punto_acceso': {
+    'id': 3,
+    'codigo': 'PUERTA-PRINCIPAL',
+    'nombre': 'Puerta principal',
+  },
 };
 
 final class _Token implements SessionTokenProvider {
@@ -51,7 +55,11 @@ final class _Gateway implements HttpGateway {
   final llamadas = <String>[];
   Map<String, String>? cabeceras;
 
-  Future<HttpResponseData> _registrar(String metodo, String path, Map<String, String> h) async {
+  Future<HttpResponseData> _registrar(
+    String metodo,
+    String path,
+    Map<String, String> h,
+  ) async {
     llamadas.add('$metodo $path');
     cabeceras = h;
     return respuesta;
@@ -88,11 +96,13 @@ final class _Gateway implements HttpGateway {
   }) => throw UnimplementedError();
 }
 
-NotificacionesRemoteDataSource _remoto(HttpResponseData r, {String? token = 'abc'}) =>
-    NotificacionesRemoteDataSource(
-      httpGateway: _Gateway(r),
-      sessionTokenProvider: _Token(token),
-    );
+NotificacionesRemoteDataSource _remoto(
+  HttpResponseData r, {
+  String? token = 'abc',
+}) => NotificacionesRemoteDataSource(
+  httpGateway: _Gateway(r),
+  sessionTokenProvider: _Token(token),
+);
 
 void main() {
   group('dominio', () {
@@ -145,11 +155,17 @@ void main() {
 
     test('resumen y detalle delegan en el repositorio', () async {
       final repo = RepositorioFalso()
-        ..todas.addAll([notificacionDePrueba(1), notificacionDePrueba(2, alerta: true)]);
+        ..todas.addAll([
+          notificacionDePrueba(1),
+          notificacionDePrueba(2, alerta: true),
+        ]);
       final resumen = await ConsultarResumenNotificacionesUseCase(repo)();
       expect(resumen.totalNoLeidas, 2);
       expect(resumen.alertasNoLeidas, 1);
-      expect((await ObtenerDetalleNotificacionUseCase(repo)(2)).esAlerta, isTrue);
+      expect(
+        (await ObtenerDetalleNotificacionUseCase(repo)(2)).esAlerta,
+        isTrue,
+      );
     });
   });
 
@@ -186,7 +202,10 @@ void main() {
     });
 
     test('la consulta omite los filtros que no se usan', () {
-      expect(consultaNotificaciones(pagina: 1, limite: 20), 'pagina=1&limite=20');
+      expect(
+        consultaNotificaciones(pagina: 1, limite: 20),
+        'pagina=1&limite=20',
+      );
       expect(
         consultaNotificaciones(
           pagina: 1,
@@ -204,7 +223,12 @@ void main() {
           statusCode: 200,
           body: {
             'datos': [_json()],
-            'paginacion': {'pagina': 1, 'limite': 20, 'total': 1, 'total_paginas': 1},
+            'paginacion': {
+              'pagina': 1,
+              'limite': 20,
+              'total': 1,
+              'total_paginas': 1,
+            },
           },
         ),
       );
@@ -241,7 +265,12 @@ void main() {
       final detalleGw = _Gateway(
         HttpResponseData(
           statusCode: 200,
-          body: {'datos': _json(estado: 'LEIDA', leidaEn: '2026-10-23T15:02:00.000Z')},
+          body: {
+            'datos': _json(
+              estado: 'LEIDA',
+              leidaEn: '2026-10-23T15:02:00.000Z',
+            ),
+          },
         ),
       );
       final remoto = NotificacionesRemoteDataSource(

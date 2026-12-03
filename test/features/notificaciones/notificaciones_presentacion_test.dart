@@ -46,16 +46,18 @@ void main() {
       repo = RepositorioFalso();
       timers = [];
       avisos = [];
-      controller = ResumenNotificacionesController(
-        consultarResumen: ConsultarResumenNotificacionesUseCase(repo),
-        obtenerNotificaciones: ObtenerNotificacionesUseCase(repo),
-        crearTemporizador: (_, alSonar) {
-          final t = _Manual(alSonar);
-          timers.add(t);
-          return t;
-        },
-      )..alLlegarAvisos = (nuevos, {required alIniciar}) =>
-            avisos.add((nuevos.map((n) => n.id).join(','), alIniciar));
+      controller =
+          ResumenNotificacionesController(
+              consultarResumen: ConsultarResumenNotificacionesUseCase(repo),
+              obtenerNotificaciones: ObtenerNotificacionesUseCase(repo),
+              crearTemporizador: (_, alSonar) {
+                final t = _Manual(alSonar);
+                timers.add(t);
+                return t;
+              },
+            )
+            ..alLlegarAvisos = (nuevos, {required alIniciar}) =>
+                avisos.add((nuevos.map((n) => n.id).join(','), alIniciar));
     });
 
     test('al iniciar avisa de los pendientes una sola vez', () async {
@@ -180,7 +182,9 @@ void main() {
                 MaterialPageRoute(
                   builder: (_) => DetalleNotificacionPage(
                     notificacion: notificacionDePrueba(5),
-                    obtenerDetalle: ObtenerDetalleNotificacionUseCase(repo).call,
+                    obtenerDetalle: ObtenerDetalleNotificacionUseCase(
+                      repo,
+                    ).call,
                     marcarLeida: MarcarNotificacionLeidaUseCase(repo).call,
                   ),
                 ),
@@ -194,7 +198,10 @@ void main() {
     await tester.tap(find.text('abrir'));
     await tester.pumpAndSettle();
 
-    expect(find.text('La credencial presentada ya fue utilizada.'), findsOneWidget);
+    expect(
+      find.text('La credencial presentada ya fue utilizada.'),
+      findsOneWidget,
+    );
     expect(
       find.text('Acércate al personal de seguridad de la puerta.'),
       findsOneWidget,

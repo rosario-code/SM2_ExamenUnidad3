@@ -84,9 +84,7 @@ void main() {
           ),
         );
 
-    testWidgets('no aparece si el teléfono no tiene biometría', (
-      tester,
-    ) async {
+    testWidgets('no aparece si el teléfono no tiene biometría', (tester) async {
       await tester.pumpWidget(tile(disponible: false, llamadas: []));
       await tester.pumpAndSettle();
 

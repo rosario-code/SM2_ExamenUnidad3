@@ -83,7 +83,9 @@ final class BandejaViewModel {
         BandejaDatos(
           notificaciones: estado.notificaciones,
           hayMas: true,
-          mensaje: error is Failure ? error.message : AppStrings.unexpectedError,
+          mensaje: error is Failure
+              ? error.message
+              : AppStrings.unexpectedError,
         ),
       );
     }

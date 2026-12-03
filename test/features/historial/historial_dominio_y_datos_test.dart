@@ -17,7 +17,11 @@ final _respuesta = <String, Object?>{
       'resultado': 'DENEGADO',
       'motivo': 'CREDENCIAL_YA_UTILIZADA',
       'registrado_en': '2026-10-18T15:01:00.000Z',
-      'punto_acceso': {'id': 3, 'codigo': 'PUERTA-PRINCIPAL', 'nombre': 'Puerta principal'},
+      'punto_acceso': {
+        'id': 3,
+        'codigo': 'PUERTA-PRINCIPAL',
+        'nombre': 'Puerta principal',
+      },
     },
     {
       'id': 501,
@@ -25,7 +29,11 @@ final _respuesta = <String, Object?>{
       'resultado': 'AUTORIZADO',
       'motivo': 'ACCESO_AUTORIZADO',
       'registrado_en': '2026-10-18T15:00:00.000Z',
-      'punto_acceso': {'id': 3, 'codigo': 'PUERTA-PRINCIPAL', 'nombre': 'Puerta principal'},
+      'punto_acceso': {
+        'id': 3,
+        'codigo': 'PUERTA-PRINCIPAL',
+        'nombre': 'Puerta principal',
+      },
     },
   ],
   'paginacion': {'pagina': 1, 'limite': 20, 'total': 2, 'total_paginas': 1},
@@ -95,12 +103,17 @@ void main() {
   group('RegistroHistorial', () {
     test('traduce los motivos conocidos', () {
       expect(
-        _registro(ResultadoIngreso.denegado, 'CREDENCIAL_YA_UTILIZADA')
-            .motivoLegible,
+        _registro(
+          ResultadoIngreso.denegado,
+          'CREDENCIAL_YA_UTILIZADA',
+        ).motivoLegible,
         'El código QR ya se había usado',
       );
       expect(
-        _registro(ResultadoIngreso.autorizado, 'ACCESO_AUTORIZADO').esAutorizado,
+        _registro(
+          ResultadoIngreso.autorizado,
+          'ACCESO_AUTORIZADO',
+        ).esAutorizado,
         isTrue,
       );
     });
@@ -215,7 +228,10 @@ void main() {
           const HttpResponseData(
             statusCode: 401,
             body: {
-              'error': {'codigo': 'TOKEN_ACCESO_INVALIDO', 'mensaje': 'Sesión vencida'},
+              'error': {
+                'codigo': 'TOKEN_ACCESO_INVALIDO',
+                'mensaje': 'Sesión vencida',
+              },
             },
           ),
         ),

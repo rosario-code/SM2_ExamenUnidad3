@@ -49,29 +49,28 @@ final class AppTheme {
   const AppTheme._();
 
   static ThemeData get light {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: AppColors.azulUpt,
-    ).copyWith(
-      primary: AppColors.azulUpt,
-      onPrimary: Colors.white,
-      primaryContainer: AppColors.superficie,
-      onPrimaryContainer: AppColors.azulProfundo,
-      secondary: AppColors.dorado,
-      onSecondary: Colors.white,
-      secondaryContainer: AppColors.doradoClaro,
-      surface: Colors.white,
-      onSurface: AppColors.texto,
-      onSurfaceVariant: AppColors.textoSecundario,
-      surfaceContainerLowest: Colors.white,
-      surfaceContainerLow: AppColors.superficieBaja,
-      surfaceContainer: AppColors.superficieBaja,
-      surfaceContainerHigh: AppColors.superficie,
-      outline: AppColors.borde,
-      outlineVariant: AppColors.bordeSuave,
-      error: AppColors.rojoError,
-      errorContainer: AppColors.rojoFondo,
-      onErrorContainer: AppColors.rojoTexto,
-    );
+    final colorScheme = ColorScheme.fromSeed(seedColor: AppColors.azulUpt)
+        .copyWith(
+          primary: AppColors.azulUpt,
+          onPrimary: Colors.white,
+          primaryContainer: AppColors.superficie,
+          onPrimaryContainer: AppColors.azulProfundo,
+          secondary: AppColors.dorado,
+          onSecondary: Colors.white,
+          secondaryContainer: AppColors.doradoClaro,
+          surface: Colors.white,
+          onSurface: AppColors.texto,
+          onSurfaceVariant: AppColors.textoSecundario,
+          surfaceContainerLowest: Colors.white,
+          surfaceContainerLow: AppColors.superficieBaja,
+          surfaceContainer: AppColors.superficieBaja,
+          surfaceContainerHigh: AppColors.superficie,
+          outline: AppColors.borde,
+          outlineVariant: AppColors.bordeSuave,
+          error: AppColors.rojoError,
+          errorContainer: AppColors.rojoFondo,
+          onErrorContainer: AppColors.rojoTexto,
+        );
 
     final base = ThemeData(colorScheme: colorScheme, useMaterial3: true);
     final texto = base.textTheme.apply(

@@ -7,7 +7,9 @@ import 'package:aplicacion_estudiante/main.dart' as app;
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Flujo de autenticacion: verifica pantalla y pulsa reintentar', (tester) async {
+  testWidgets('Flujo de autenticacion: verifica pantalla y pulsa reintentar', (
+    tester,
+  ) async {
     // 1. Inicia la aplicacion real
     app.main();
     await tester.pumpAndSettle();
