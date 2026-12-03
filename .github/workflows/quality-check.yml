@@ -26,6 +26,7 @@ jobs:
 
       - name: Descargar dependencias
         run: flutter pub get
+        
       - name: Verificar formato del código
         run: dart format --output=none --set-exit-if-changed .
 

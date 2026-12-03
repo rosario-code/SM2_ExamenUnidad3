@@ -2,7 +2,7 @@ import 'package:aplicacion_estudiante/features/login_estudiante/presentation/vie
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
 import 'package:aplicacion_estudiante/shared/theme/app_theme.dart';
 import 'package:aplicacion_estudiante/shared/widgets/logo_upt.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget _app({

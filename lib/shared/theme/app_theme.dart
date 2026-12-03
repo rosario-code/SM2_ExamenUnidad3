@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Colores institucionales de la UPT (guía de estilo de Google Stitch).
 ///

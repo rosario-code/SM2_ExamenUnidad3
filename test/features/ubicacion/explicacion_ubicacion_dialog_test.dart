@@ -1,6 +1,6 @@
 import 'package:aplicacion_estudiante/features/ubicacion/presentation/widgets/explicacion_ubicacion_dialog.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<bool?> _abrir(WidgetTester tester, String boton) async {

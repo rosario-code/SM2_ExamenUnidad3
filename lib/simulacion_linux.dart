@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'features/codigo_qr/domain/entities/vinculacion_qr_offline.dart';
 import 'features/codigo_qr/presentation/states/codigo_qr_state.dart';

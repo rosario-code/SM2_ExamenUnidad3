@@ -12,7 +12,7 @@ import 'package:aplicacion_estudiante/features/ubicacion/domain/entities/ubicaci
 import 'package:aplicacion_estudiante/features/ubicacion/domain/repositories/ubicacion_repository.dart';
 import 'package:aplicacion_estudiante/features/ubicacion/domain/usecases/obtener_ubicacion_confiable_use_case.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Temporizador que solo avanza cuando el test lo pide.
 final class _TemporizadorManual implements Timer {

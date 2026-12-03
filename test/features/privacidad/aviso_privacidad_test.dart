@@ -3,7 +3,7 @@ import 'package:aplicacion_estudiante/features/privacidad/domain/entities/aviso_
 import 'package:aplicacion_estudiante/features/privacidad/presentation/views/aviso_privacidad_page.dart';
 import 'package:aplicacion_estudiante/features/ubicacion/presentation/widgets/explicacion_ubicacion_dialog.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

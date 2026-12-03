@@ -4,7 +4,7 @@ import 'package:aplicacion_estudiante/features/perfil_digital/data/models/perfil
 import 'package:aplicacion_estudiante/features/perfil_digital/domain/entities/perfil_digital.dart';
 import 'package:aplicacion_estudiante/features/perfil_digital/presentation/views/perfil_digital_page.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 PerfilDigital _perfil({

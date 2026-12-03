@@ -1,7 +1,7 @@
 import 'package:aplicacion_estudiante/core/config/legal_config.dart';
 import 'package:aplicacion_estudiante/features/privacidad/presentation/views/cuenta_ayuda_page.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

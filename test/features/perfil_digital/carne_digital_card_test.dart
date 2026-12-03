@@ -2,7 +2,7 @@ import 'package:aplicacion_estudiante/features/perfil_digital/domain/entities/pe
 import 'package:aplicacion_estudiante/features/perfil_digital/presentation/widgets/carne_digital_card.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
 import 'package:aplicacion_estudiante/shared/theme/app_theme.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 PerfilDigital _perfil({String verificacion = 'VERIFICADA'}) => PerfilDigital(

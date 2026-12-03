@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:aplicacion_estudiante/features/login_estudiante/domain/entities/usuario.dart';
 import 'package:aplicacion_estudiante/features/login_estudiante/presentation/views/sesion_gate.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _usuario = Usuario(

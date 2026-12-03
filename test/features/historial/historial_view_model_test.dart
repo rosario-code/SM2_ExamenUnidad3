@@ -6,7 +6,7 @@ import 'package:aplicacion_estudiante/features/historial/presentation/states/his
 import 'package:aplicacion_estudiante/features/historial/presentation/viewmodels/historial_view_model.dart';
 import 'package:aplicacion_estudiante/features/historial/presentation/views/historial_page.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 RegistroHistorial _r(int id, {bool ok = true}) => RegistroHistorial(

@@ -7,7 +7,7 @@ import 'package:aplicacion_estudiante/features/notificaciones/presentation/views
 import 'package:aplicacion_estudiante/features/notificaciones/presentation/widgets/alerta_seguridad_banner.dart';
 import 'package:aplicacion_estudiante/features/notificaciones/presentation/widgets/notificacion_tile.dart';
 import 'package:aplicacion_estudiante/shared/l10n/app_strings.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'fakes.dart';
