@@ -11,7 +11,7 @@ final class InputSanitizer {
     r'[\u0000-\u0008\u000E-\u001F\u007F-\u009F]',
   );
   static final RegExp _espacios = RegExp(r'\s+');
-  static final RegExp _codigoInstitucional = RegExp(r'^\d{10}$');
+  static final RegExp _codigoInstitucional = RegExp(r'^\d{9}$');
 
   /// Quita caracteres de control, colapsa espacios/tabulaciones repetidos
   /// en un solo espacio y elimina los espacios de los extremos.
