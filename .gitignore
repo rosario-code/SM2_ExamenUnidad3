@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Carpetas de compilación (examen U3)
+**/build/
+.dart_tool/
+**/.gradle/
